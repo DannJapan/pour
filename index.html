@@ -181,6 +181,10 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .bm{color:var(--muted);font-size:.84rem}
 .br{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .bg{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.donebeans{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.beans.done .bn{color:var(--muted)}
+.beans .acts{display:flex;gap:14px}
+.br .bg{text-align:right}
 .beanform{display:grid;gap:14px;margin-top:14px;padding:16px;border:1px solid var(--line);background:var(--bg)}
 
 /* Log */
@@ -311,6 +315,10 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     </form>
     <ul class="beans" id="beanList"></ul>
     <p class="empty" id="beanEmpty">Add each bag you buy. The app tracks days since roast and remembers your grind for each one.</p>
+    <details class="donebeans" id="beanDone" hidden>
+      <summary id="beanDoneSum">Finished bags</summary>
+      <ul class="beans done" id="beanDoneList"></ul>
+    </details>
   </section>
 
   <section class="card">
@@ -532,24 +540,56 @@ function renderPick(){
 }
 function renderBeanBar(){
   const sel=$('beanSel'); sel.textContent='';
-  sel.append(new Option(beans.length?'No bean selected':'No beans yet · add one below',''));
-  beans.forEach(b=>sel.append(new Option(b.name+(b.roaster?' · '+b.roaster:''),b.id)));
+  const active=beans.filter(b=>!b.finished);
+  sel.append(new Option(active.length?'No bean selected':(beans.length?'No bags on the go · add one below':'No beans yet · add one below'),''));
+  active.forEach(b=>sel.append(new Option(b.name+(b.roaster?' · '+b.roaster:''),b.id)));
   sel.value=S.beanId||''; sel.disabled=!idle();
   const r=restInfo(daysOff(curBean())), bb=$('beanBadge');
   bb.textContent=r?r.txt:''; bb.className='badge'+(r?' '+r.cls:''); bb.hidden=!r;
 }
+const shortDate=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(undefined,{month:'short',day:'numeric'});};
+function linkBtn(txt,fn){const b=el('button','link',txt); b.type='button'; b.addEventListener('click',fn); return b;}
+function beanStats(b){
+  const brews=log.filter(e=>e.beanId===b.id), rated=brews.filter(e=>e.rating>0).sort((x,y)=>y.rating-x.rating);
+  let s=brews.length+' brew'+(brews.length===1?'':'s');
+  if(rated.length){const best=rated[0]; s+=' · best '+best.rating+'★'+(best.grind?' at '+best.grind+' clicks':'');}
+  else if(b.grind) s=b.grind+' clicks · '+s;
+  return s;
+}
+function beanRow(b,done){
+  const li=el('li',!done&&b.id===S.beanId?'sel':'');
+  const left=el('div'); left.append(el('div','bn',b.name));
+  const meta=[b.roaster,b.origin,b.process].filter(Boolean).join(' · '); if(meta) left.append(el('div','bm',meta));
+  const right=el('div','br');
+  if(done) right.append(el('span','bg','Finished '+shortDate(b.finished)));
+  else right.append(badgeFor(b));
+  right.append(el('span','bg',beanStats(b)));
+  const acts=el('div','acts');
+  if(done) acts.append(linkBtn('Edit',()=>openForm(b.id)),linkBtn('Back in stock',()=>restock(b.id)));
+  else acts.append(linkBtn('Edit',()=>openForm(b.id)),linkBtn('Ran out',()=>finishBean(b.id)));
+  right.append(acts); li.append(left,right); return li;
+}
 function renderBeans(){
-  const ul=$('beanList'); ul.textContent=''; $('beanEmpty').hidden=beans.length>0;
-  beans.forEach(b=>{
-    const li=el('li',b.id===S.beanId?'sel':'');
-    const left=el('div'); left.append(el('div','bn',b.name));
-    const meta=[b.roaster,b.origin,b.process].filter(Boolean).join(' · '); if(meta) left.append(el('div','bm',meta));
-    const right=el('div','br'); right.append(badgeFor(b));
-    const n=log.filter(e=>e.beanId===b.id).length;
-    right.append(el('span','bg',(b.grind?b.grind+' clicks · ':'')+n+' brew'+(n===1?'':'s')));
-    const ed=el('button','link','Edit'); ed.type='button'; ed.addEventListener('click',()=>openForm(b.id)); right.append(ed);
-    li.append(left,right); ul.append(li);
-  });
+  const active=beans.filter(b=>!b.finished), done=beans.filter(b=>b.finished).sort((a,b)=>String(b.finished).localeCompare(String(a.finished)));
+  const ul=$('beanList'); ul.textContent='';
+  active.forEach(b=>ul.append(beanRow(b,false)));
+  const empty=$('beanEmpty'); empty.hidden=active.length>0;
+  empty.textContent=beans.length?'No bags on the go. Add your next one, or bring a finished bag back below.':'Add each bag you buy. The app tracks days since roast and remembers your grind for each one.';
+  const dl=$('beanDoneList'); dl.textContent=''; done.forEach(b=>dl.append(beanRow(b,true)));
+  $('beanDone').hidden=!done.length; $('beanDoneSum').textContent='Finished bags ('+done.length+')';
+}
+function finishBean(id){
+  const b=beans.find(x=>x.id===id); if(!b) return;
+  b.finished=todayStr();
+  if(S.beanId===id&&idle()) S.beanId='';
+  if(editing===id) closeForm();
+  save(); renderAllStatic(); renderLog();
+}
+function restock(id){
+  const b=beans.find(x=>x.id===id); if(!b) return;
+  delete b.finished; if(idle()){ S.beanId=id; if(b.grind){ S.grind=b.grind; fillForm(); } } save(); renderAllStatic();
+  openForm(id); $('bfTitle').textContent='New bag of '+b.name; $('bfRoast').value=todayStr();
+  $('bfErr').textContent='Set the roast date from the new bag, then save.';
 }
 function renderAllStatic(){renderChips();renderTimeline();renderPick();renderBeanBar();renderBeans();}
 
@@ -662,7 +702,7 @@ function openLogEdit(id){
   const e=log.find(x=>x.id===id); if(!e) return;
   editLogId=id; leDelArmed=false; LE.del.textContent='Delete brew'; LE.err.textContent='';
   LE.bean.textContent=''; LE.bean.append(new Option('No bean',''));
-  beans.forEach(b=>LE.bean.append(new Option(b.name+(b.roaster?' · '+b.roaster:''),b.id)));
+  beans.forEach(b=>LE.bean.append(new Option(b.name+(b.roaster?' · '+b.roaster:'')+(b.finished?' (finished)':''),b.id)));
   if(e.beanId&&!beans.some(b=>b.id===e.beanId)) LE.bean.append(new Option((e.beanName||'Removed bean')+' (removed)',e.beanId));
   LE.bean.value=e.beanId||'';
   if(e.recipe&&![...LE.recipe.options].some(o=>o.value===e.recipe)) LE.recipe.append(new Option(e.recipe,e.recipe));
