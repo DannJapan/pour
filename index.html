@@ -220,32 +220,194 @@ button.danger{color:var(--warn);border-color:var(--warn)}
 .hosted .controls{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .hosted .app{padding-bottom:196px}
 
+
+/* Views: Brew and Lab share one page */
+body.view-lab .brew-only{display:none !important}
+body:not(.view-lab) .lab-only{display:none !important}
+.views{display:flex;gap:18px}
+.views button{border:0;border-bottom:1px solid transparent;border-radius:0;padding:2px 0;font-size:.7rem;letter-spacing:.22em;color:var(--muted);background:none}
+.views button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.views button:disabled{opacity:.4;cursor:default}
+#rpick button{letter-spacing:.1em;padding:10px 2px}
+.custompick{display:flex;gap:14px;align-items:center;margin-top:-4px}
+.custompick select{flex:1;min-width:0}
+
+/* Lab layout: prediction panel pinned on top, control tabs below */
+.labview{display:grid;gap:0}
+.labtop{position:sticky;top:0;z-index:6;margin:0 calc(-16px - env(safe-area-inset-right)) 0 calc(-16px - env(safe-area-inset-left));
+  padding:calc(10px + env(safe-area-inset-top)) 16px 12px;background:linear-gradient(160deg,var(--glass-2) 0%,var(--glass) 60%);color:var(--glass-ink);
+  border-bottom:1px solid #000;display:grid;gap:8px}
+@media (min-width:552px){ .labtop{margin:0;border:1px solid #000} }
+.ltabs{display:flex;align-items:center;gap:16px}
+.ltabs [role=tab]{border:0;border-bottom:1px solid transparent;border-radius:0;background:none;padding:4px 0;color:var(--glass-muted);font-size:.68rem;letter-spacing:.18em}
+.ltabs [role=tab][aria-selected="true"]{color:var(--glass-ink);border-bottom-color:var(--glass-ink)}
+.ltabs .wc{margin-left:6px;font-family:var(--mono);letter-spacing:0;color:var(--glass-ink);border:1px solid var(--glass-muted);padding:0 4px;font-size:.62rem}
+.ltabs .wc:empty{display:none}
+.lpin{margin-left:auto;border:1px solid var(--glass-muted);color:var(--glass-muted);background:none;padding:4px 8px;font-size:.58rem;letter-spacing:.14em}
+.lpin[aria-pressed="true"]{color:var(--glass-ink);border-color:var(--glass-ink)}
+.lviz{height:min(31vh,270px);min-height:190px;position:relative}
+.lpane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.lpane[hidden]{display:none !important}
+.lpane svg{width:100%;height:100%;display:block}
+.lnotes{display:grid;align-content:start;justify-content:stretch;gap:10px;overflow-y:auto;padding:4px 0}
+.labradar .rg,#labRadar .rg{fill:none;stroke:var(--glass-track);stroke-width:1}
+#labRadar .rp{fill:#f2f2ef24;stroke:var(--glass-ink);stroke-width:1.5}
+#labRadar .rr{fill:none;stroke:var(--glass-muted);stroke-width:1.2;stroke-dasharray:4 3}
+#labRadar .rd{fill:var(--glass-ink)}
+#labRadar .rl{fill:var(--glass-muted);font:500 8.5px var(--body);letter-spacing:.14em}
+#labRadar .rv{fill:var(--glass-ink);font:400 10px var(--mono)}
+#labRadar .rdl{fill:var(--glass-muted);font:400 8.5px var(--mono)}
+.labstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--glass-track);padding-top:10px}
+.labstats div{display:grid;gap:1px;min-width:0}
+.labstats .k{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--glass-muted)}
+.labstats .v{font-family:var(--display);font-weight:300;font-size:1.2rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.labstats .vz{font-size:.95rem;font-weight:400;padding-top:3px}
+.labstats .d{font-family:var(--mono);font-size:.66rem;color:var(--glass-muted);min-height:1em;white-space:nowrap}
+.labnotes{display:flex;flex-wrap:wrap;gap:6px}
+.lnote{font-size:.78rem;border:1px solid var(--glass-muted);padding:2px 8px;border-radius:2px;color:var(--glass-ink)}
+.labverdict{margin:0;color:var(--glass-ink);font-size:.95rem}
+.labchart{width:100%;height:100%}
+.labchart .cg{stroke:var(--glass-track);stroke-width:1}
+.labchart .ct{fill:var(--glass-muted);font:400 9px var(--mono)}
+.labchart .ca{fill:var(--glass-muted);font:500 8px var(--body);letter-spacing:.14em}
+.labchart .cz{fill:var(--glass-track);font:500 9px var(--body);letter-spacing:.2em}
+.labchart .cbox{fill:#ffffff08;stroke:var(--glass-muted);stroke-dasharray:4 3}
+.labchart .cdot{fill:var(--glass-ink)}
+.labchart .cdot2{fill:none;stroke:var(--glass-ink);stroke-opacity:.35}
+.labchart .cref{fill:none;stroke:var(--glass-muted);stroke-dasharray:2 2}
+.labchart .cline{stroke:var(--glass-muted);stroke-dasharray:3 3}
+.labwarn{margin:0;padding:0 0 0 16px;color:var(--glass-ink);font-size:.82rem;display:grid;gap:4px}
+.labwarn:empty{display:none}
+.btabs{position:sticky;top:var(--ltop,0px);z-index:5;display:flex;background:var(--bg);border-bottom:1px solid var(--line);margin:0 0 12px}
+.btabs [role=tab]{flex:1;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;background:none;padding:12px 2px;color:var(--muted);font-size:.68rem;letter-spacing:.12em}
+.btabs [role=tab][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.bpane[hidden]{display:none !important}
+.labf{margin-top:14px}
+.lbl{font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.seg5 button{font-size:.64rem;letter-spacing:.08em;padding:9px 1px}
+.slider{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 10px;margin-top:16px}
+.slider:first-child{margin-top:0}
+.slider output{justify-self:end;font-family:var(--mono);font-size:.82rem;font-variant-numeric:tabular-nums;text-align:right}
+.slider input{grid-column:1 / -1;margin:6px 0 0}
+.whatif{list-style:none;margin:0;padding:0;display:grid}
+.whatif li{border-top:1px solid var(--line)}
+.whatif li:first-child{border-top:0}
+.wi{width:100%;display:grid;gap:2px;text-align:left;border:0;border-radius:0;padding:11px 0;text-transform:none;letter-spacing:0;font-weight:400;background:none}
+.wi .wt{font-weight:500;font-size:.95rem}
+.wi .wd{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.wi .ws{font-size:.86rem;color:var(--muted)}
+.labbar .in{align-items:stretch}
+.labbar input{flex:1;min-width:0}
+#labSave{background:var(--ink);border-color:var(--ink);color:var(--surface);padding:15px 16px;letter-spacing:.18em;white-space:nowrap}
+
+/* Prediction check in the result card */
+.predcheck{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.pcrow{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:baseline}
+.pck{font-weight:500}
+.pcv{font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.pcbtns{grid-column:1 / -1;display:flex}
+.pcbtns button{flex:1;border-radius:0;padding:8px 2px;font-size:.64rem;letter-spacing:.1em}
+.pcbtns button + button{border-left:0}
+.pcbtns button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+
 @media (prefers-reduced-motion: reduce){ .ring-fg{transition:none} }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="brand"><h1>Pour</h1><span>Brew companion</span></div>
-    <div class="rpick" id="rpick" role="group" aria-label="Recipe">
+    <div class="brand"><h1>Pour</h1><nav class="views" aria-label="View"><button type="button" data-view="brew">Brew</button><button type="button" data-view="lab">Lab</button></nav></div>
+    <div class="rpick brew-only" id="rpick" role="group" aria-label="Recipe">
       <button type="button" data-r="brewman">Brewman</button>
       <button type="button" data-r="card">Card</button>
       <button type="button" data-r="decaf">Decaf</button>
       <button type="button" data-r="starter">Starter</button>
+      <button type="button" data-r="mine">Mine</button>
     </div>
-    <div class="rpick roastpick" id="roastPick" role="group" aria-label="Roast" hidden>
+    <div class="rpick roastpick brew-only" id="roastPick" role="group" aria-label="Roast" hidden>
       <button type="button" data-roast="light">Light roast · 13 g · 93°C</button>
       <button type="button" data-roast="dark">Dark roast · 14 g · 85°C</button>
     </div>
-    <div class="beanbar">
+    <div class="custompick brew-only" id="customPick" hidden>
+      <label for="customSel" class="sr">My recipe</label><select id="customSel"></select>
+      <button type="button" class="link" id="customLab">Open in Lab</button>
+      <button type="button" class="link" id="customDel">Delete</button>
+    </div>
+    <div class="beanbar brew-only">
       <label for="beanSel" class="sr">Bean</label>
       <select id="beanSel"></select>
       <span class="badge" id="beanBadge" hidden></span>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="chips brew-only" id="chips"></div>
   </header>
 
-  <section class="card stage" id="stage" aria-live="polite">
+  <div class="lab-only labview" id="labView">
+    <section class="labtop" id="labTop" aria-live="polite">
+      <div class="ltabs" role="tablist" aria-label="Prediction view">
+        <button type="button" role="tab" data-ttab="radar">Flavour</button>
+        <button type="button" role="tab" data-ttab="chart">Chart</button>
+        <button type="button" role="tab" data-ttab="notes">Notes<span class="wc" id="warnCount"></span></button>
+        <button type="button" class="lpin" id="labPin">Pin as reference</button>
+      </div>
+      <div class="lviz">
+        <div class="lpane" data-tpane="radar" id="labRadar"></div>
+        <div class="lpane" data-tpane="chart"><div id="labChart" class="labchart"></div></div>
+        <div class="lpane lnotes" data-tpane="notes">
+          <div class="labnotes" id="labNotes"></div>
+          <p class="labverdict" id="labVerdict"></p>
+          <ul class="labwarn" id="labWarn"></ul>
+        </div>
+      </div>
+      <div class="labstats">
+        <div><span class="k">Extraction</span><span class="v" id="lsEy"></span><span class="d" id="ldEy"></span></div>
+        <div><span class="k">Strength</span><span class="v" id="lsTds"></span><span class="d" id="ldTds"></span></div>
+        <div><span class="k">Finish</span><span class="v" id="lsTime"></span><span class="d" id="ldTime"></span></div>
+        <div><span class="k">Zone</span><span class="v vz" id="lsZone"></span><span class="d" id="ldZone"></span></div>
+      </div>
+    </section>
+
+    <div class="btabs" role="tablist" aria-label="Lab controls">
+      <button type="button" role="tab" data-btab="bean">Bean</button>
+      <button type="button" role="tab" data-btab="recipe">Recipe</button>
+      <button type="button" role="tab" data-btab="whatif">What if</button>
+      <button type="button" role="tab" data-btab="cal">Calibration</button>
+    </div>
+
+    <section class="card bpane" data-bpane="bean">
+      <div class="field"><label for="labBean">Start from one of my beans</label><select id="labBean"></select></div>
+      <div class="grid2 labf">
+        <div class="field"><label for="labOrigin">Origin profile</label><select id="labOrigin"></select></div>
+        <div class="field"><label for="labProcess">Process</label><select id="labProcess"></select></div>
+      </div>
+      <div class="field labf"><span class="lbl">Roast level</span><div class="rpick seg5" id="labRoast" role="group" aria-label="Roast level"></div></div>
+      <div class="slider"><label for="lk_days">Days since roast</label><output data-o="days" for="lk_days"></output><input type="range" id="lk_days" data-k="days" min="0" max="60" step="1"></div>
+    </section>
+
+    <section class="card bpane" data-bpane="recipe">
+      <div class="row"><span class="lbl">Brew variables</span><button type="button" class="cta" id="labFromBrew">Load Brew recipe</button></div>
+      <div class="slider"><label for="lk_dose">Coffee</label><output data-o="dose" for="lk_dose"></output><input type="range" id="lk_dose" data-k="dose" min="8" max="25" step="0.5"></div>
+      <div class="slider"><label for="lk_water">Water</label><output data-o="water" for="lk_water"></output><input type="range" id="lk_water" data-k="water" min="120" max="420" step="5"></div>
+      <div class="slider"><label for="lk_temp">Water temperature</label><output data-o="temp" for="lk_temp"></output><input type="range" id="lk_temp" data-k="temp" min="80" max="100" step="1"></div>
+      <div class="slider"><label for="lk_grind">C3S grind</label><output data-o="grind" for="lk_grind"></output><input type="range" id="lk_grind" data-k="grind" min="6" max="30" step="1"></div>
+      <div class="slider"><label for="lk_bloomG">Bloom water</label><output data-o="bloomG" for="lk_bloomG"></output><input type="range" id="lk_bloomG" data-k="bloomG" min="20" max="90" step="5"></div>
+      <div class="slider"><label for="lk_bloomS">Bloom time</label><output data-o="bloomS" for="lk_bloomS"></output><input type="range" id="lk_bloomS" data-k="bloomS" min="20" max="75" step="5"></div>
+      <div class="slider"><label for="lk_pours">Pours</label><output data-o="pours" for="lk_pours"></output><input type="range" id="lk_pours" data-k="pours" min="1" max="5" step="1"></div>
+      <div class="slider"><label for="lk_gap">Gap between pours</label><output data-o="gap" for="lk_gap"></output><input type="range" id="lk_gap" data-k="gap" min="15" max="60" step="5"></div>
+    </section>
+
+    <section class="card bpane" data-bpane="whatif">
+      <ul class="whatif" id="labWhatIf"></ul>
+      <p class="hint">Tap one to apply it and watch the profile change above.</p>
+    </section>
+
+    <section class="card bpane" data-bpane="cal">
+      <div class="row"><span class="lbl">How the Lab is tuned to you</span><button type="button" class="link" id="labCalReset" hidden>Reset</button></div>
+      <p class="hint" id="labCal"></p>
+      <p class="hint">Predictions are estimates based on published extraction research and typical bean profiles. They get closer as you rate Lab brews. The chart's dashed box is the classic target zone: 18–22% extraction, 1.15–1.45% TDS.</p>
+    </section>
+  </div>
+
+  <section class="card stage brew-only" id="stage" aria-live="polite">
     <div class="clock" id="clock">0:00</div>
     <div class="ringwrap">
       <svg viewBox="0 0 260 260" aria-hidden="true">
@@ -267,7 +429,7 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     </div>
   </section>
 
-  <section class="card result" id="result">
+  <section class="card result brew-only" id="result">
     <div class="row"><h2>Brew time</h2><span class="big" id="resTime">0:00</span></div>
     <div class="verdict" id="verdict"></div>
     <div class="taste" role="group" aria-label="How did it taste?">
@@ -278,9 +440,14 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     <p class="advice" id="advice">Taste it once it has cooled a little, then tap one.</p>
     <div class="row"><h3>Rating</h3><div class="stars" id="stars" role="group" aria-label="Rating out of 5"></div></div>
     <div class="field"><label for="notes">Tasting notes</label><textarea id="notes" placeholder="e.g. caramel, bit hollow, thin finish"></textarea></div>
+    <div class="predcheck" id="predCheck" hidden>
+      <div class="row"><h3>Lab prediction check</h3><span class="chip" id="pcTime"></span></div>
+      <div id="pcRows" style="display:grid;gap:12px"></div>
+      <p class="advice" id="pcSum"></p>
+    </div>
   </section>
 
-  <section class="card">
+  <section class="card brew-only">
     <div class="row"><h2>Timeline</h2><span class="chip" id="tlTotal">target 2:30–3:00</span></div>
     <div class="tl" id="tl"><div class="playhead" id="playhead"></div></div>
     <div class="ticks" id="ticks"></div>
@@ -292,7 +459,7 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     <ol class="steps" id="steps"></ol>
   </section>
 
-  <section class="card">
+  <section class="card brew-only">
     <div class="row"><h2>Beans</h2><button type="button" class="cta" id="addBean">Add bean</button></div>
     <form class="beanform" id="beanForm" hidden novalidate>
       <h3 id="bfTitle">Add a bean</h3>
@@ -321,7 +488,7 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     </details>
   </section>
 
-  <section class="card">
+  <section class="card brew-only">
     <details id="settings">
       <summary>Recipe &amp; settings</summary>
       <fieldset id="fs">
@@ -348,7 +515,7 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     </details>
   </section>
 
-  <section class="card" id="logCard">
+  <section class="card brew-only" id="logCard">
     <div class="row"><h2>Practice log</h2><button type="button" class="link" id="clearLog">Clear all</button></div>
     <div class="field" style="margin-top:10px"><label for="logFilter">Show</label><select id="logFilter"></select></div>
     <p class="logsum" id="logSum"></p>
@@ -381,7 +548,7 @@ button.danger{color:var(--warn);border-color:var(--warn)}
     </div>
   </section>
 
-  <section class="card">
+  <section class="card brew-only">
     <details>
       <summary>Backup &amp; restore</summary>
       <div style="display:grid;gap:10px;margin-top:12px">
@@ -403,9 +570,13 @@ button.danger{color:var(--warn);border-color:var(--warn)}
   </section>
 </div>
 
-<div class="controls"><div class="in">
+<div class="controls brew-only"><div class="in">
   <button type="button" id="resetBtn" hidden>Reset</button>
   <button type="button" id="mainBtn">Start brew</button>
+</div></div>
+<div class="controls labbar lab-only"><div class="in">
+  <label for="labName" class="sr">Recipe name</label><input type="text" id="labName" maxlength="24" placeholder="Name this recipe">
+  <button type="button" id="labSave">Save &amp; brew</button>
 </div></div>
 
 <script>
@@ -447,19 +618,21 @@ const RECIPES={
 };
 const defaults={roast:'light',recipe:'brewman',dose:15,ratio:16,rate:3.5,temp:91,grind:'',sound:true,leadIn:true,beanId:''};
 
-let S=Object.assign({},defaults), log=[], beans=[];
+let S=Object.assign({},defaults), log=[], beans=[], customs=[];
 let state='idle', acc=0, t0=0, leadT0=0, lastIdx=-1, tickKey='', leadTick=0, wake=null, current=null;
 
 function load(o){
   const st=Object.assign({},o.settings||{});
-  if(!st.recipe||!RECIPES[st.recipe]){delete st.dose;delete st.ratio;delete st.temp;delete st.recipe;}
+  const isCustom=/^c_/.test(st.recipe||'')&&Array.isArray(o.customs)&&o.customs.some(c=>c&&'c_'+c.id===st.recipe);
+  if(!isCustom&&(!st.recipe||!RECIPES[st.recipe])){delete st.dose;delete st.ratio;delete st.temp;delete st.recipe;}
   S=Object.assign({},defaults,st);
   log=Array.isArray(o.log)?o.log:[];
   beans=Array.isArray(o.beans)?o.beans.filter(b=>b&&b.id&&b.name):[];
+  customs=Array.isArray(o.customs)?o.customs.filter(c=>c&&c.id&&c.name&&c.lab):[];
   if(S.beanId&&!beans.some(b=>b.id===S.beanId)) S.beanId='';
 }
 try{const raw=localStorage.getItem(KEY); if(raw) load(JSON.parse(raw));}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({settings:S,beans,log:log.slice(0,300)}))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({settings:S,beans,customs,log:log.slice(0,300)}))}catch(e){}}
 
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -501,6 +674,124 @@ function build(){
   segs.push({kind:'drain',name:'Drawdown',tip:'Hands off. Stop the timer when the bed looks dry.',start:t,dur:null,from:W,to:W});
   return {rc,W,segs,drainStart:t,span:Math.max(200,Math.ceil(t+70)),win:rc.win};
 }
+/* ---------- Flavour Lab: prediction model ----------
+   Heuristic model built on published brewing science:
+   - extraction (PE) and strength (TDS) drive taste (SCA / UC Davis brewing control chart work);
+   - temperature acts through extraction rather than as its own flavour dial (UC Davis, 2020);
+   - Timemore C3S: ~83 µm per click.
+   Bean baselines are typical tendencies for origin / process / roast, not lab data.
+   Numbers are estimates; the calibration from rated Lab brews corrects them over time. */
+const ORIGINS={
+  ethiopia:{label:'Ethiopia',acid:7.5,sweet:6.5,body:4,clarity:7.5,dens:1.08,notes:['jasmine','bergamot','lemon','peach','honey','black tea']},
+  kenya:{label:'Kenya',acid:8.5,sweet:6,body:5.5,clarity:7,dens:1.1,notes:['blackcurrant','grapefruit','red berries','tomato vine','brown sugar','molasses']},
+  colombia:{label:'Colombia',acid:6,sweet:7,body:5.5,clarity:6.5,dens:1.04,notes:['red apple','orange','cherry','caramel','milk chocolate','toffee']},
+  guatemala:{label:'Guatemala',acid:5.5,sweet:7,body:6,clarity:6.5,dens:1.04,notes:['green apple','citrus','caramel','toffee','cocoa','almond']},
+  costarica:{label:'Costa Rica',acid:6,sweet:7,body:5,clarity:7,dens:1.05,notes:['citrus','apricot','honey','brown sugar','cocoa','vanilla']},
+  brazil:{label:'Brazil',acid:3.5,sweet:6.5,body:7,clarity:5.5,dens:0.97,notes:['yellow fruit','hazelnut','peanut','caramel','milk chocolate','cocoa']},
+  indonesia:{label:'Indonesia',acid:3.5,sweet:5,body:8,clarity:4.5,dens:0.98,notes:['herbal','cedar','tobacco','earthy','dark chocolate','spice']},
+  blend:{label:'Blend / other',acid:5,sweet:6,body:6,clarity:6,dens:1,notes:['stone fruit','citrus','caramel','nutty','chocolate','toasty']}
+};
+const PROCESSES={
+  washed:{label:'Washed',acid:.5,sweet:0,body:-.5,clarity:1,k:1,drain:1,notes:['clean','crisp']},
+  natural:{label:'Natural',acid:-.3,sweet:1,body:1,clarity:-1,k:1.02,drain:1.03,notes:['blueberry','jammy','winey']},
+  honey:{label:'Honey',acid:-.2,sweet:1,body:.5,clarity:0,k:1.01,drain:1.02,notes:['syrupy','brown sugar']},
+  anaerobic:{label:'Anaerobic',acid:.2,sweet:.8,body:.5,clarity:-1.2,k:1.02,drain:1.03,notes:['tropical fruit','boozy','cinnamon']},
+  decaf:{label:'Decaf',acid:-1,sweet:.3,body:-.3,clarity:-.5,k:1.12,drain:1.12,notes:['caramel','toasty','soft']}
+};
+const ROASTS=[
+  {label:'Light',short:'Light',notes:['floral','tea-like']},
+  {label:'Medium-light',short:'M-light',notes:['fruity','juicy']},
+  {label:'Medium',short:'Medium',notes:['caramel','milk chocolate']},
+  {label:'Medium-dark',short:'M-dark',notes:['dark chocolate','roasty']},
+  {label:'Dark',short:'Dark',notes:['smoky','bittersweet']}
+];
+const ROAST_SWEET=[0,.4,.6,.2,-.6];
+const AXES=[['acid','Acidity'],['sweet','Sweetness'],['bitter','Bitterness'],['body','Body'],['strength','Strength'],['clarity','Clarity']];
+const CHECK_AXES=AXES.filter(a=>a[0]!=='clarity');
+const LABDEF={origin:'ethiopia',process:'natural',roast:1,days:7,dose:15,water:240,temp:91,grind:16,bloomG:40,bloomS:40,pours:3,gap:40,beanId:'',name:''};
+const LAB_RANGE={dose:[8,25],water:[120,420],temp:[80,100],grind:[6,30],bloomG:[20,90],bloomS:[20,75],pours:[1,5],gap:[15,60],days:[0,60]};
+
+
+function freshness(d){
+  if(d<3) return {k:.88,drain:1.08,sweet:-.3,clarity:-.6,note:'hollow',txt:'Very fresh beans: trapped gas can make the cup taste hollow. Rest them a few more days.'};
+  if(d<=21) return {k:1,drain:1,sweet:0,clarity:0};
+  if(d<=35) return {k:1,drain:.98,sweet:-.4,clarity:-.3,txt:'Past peak freshness: aromatics are starting to fade.'};
+  return {k:1,drain:.97,sweet:-.8,clarity:-.6,note:'flat',txt:'Old beans: expect a flatter, papery cup.'};
+}
+function labPours(L){
+  const W=Math.round(L.water), b=Math.round(Math.min(L.bloomG,W*0.6)), n=Math.max(1,Math.round(L.pours)), rest=W-b, arr=[{at:0,to:b}];
+  for(let i=1;i<=n;i++) arr.push({at:Math.round(L.bloomS+(i-1)*L.gap), to:Math.round(b+rest*i/n)});
+  return arr;
+}
+function predict(L,cal){
+  cal=cal||{drain:1,bias:{}};
+  const o=ORIGINS[L.origin]||ORIGINS.blend, pr=PROCESSES[L.process]||PROCESSES.washed;
+  const r=Math.max(0,Math.min(4,Math.round(L.roast))), fr=freshness(L.days), rate=+S.rate||3.5;
+  const dose=+L.dose, W=+L.water, clicks=Math.max(4,+L.grind), size=clicks/15, n=Math.max(1,Math.round(L.pours));
+  const arr=labPours(L), last=arr[arr.length-1], prev=arr[arr.length-2]||{to:0}, lastG=last.to-prev.to;
+  const pourEnd=last.at+lastG/rate;
+  // Drawdown after the last pour: finer grind and bigger beds drain slower; decaf and very fresh beans slower too.
+  const drainRaw=42*Math.pow(15/clicks,1.8)*(1+(lastG-60)/200)*pr.drain*fr.drain*Math.sqrt(dose/15);
+  const drain=drainRaw*(cal.drain||1), time=pourEnd+drain;
+  // Extraction: first-order approach to the soluble limit, faster with finer grind, hotter water, more agitation, darker/porous beans.
+  const k=0.0102*Math.exp(0.035*(L.temp-92))*Math.pow(size,-1.4)*(1+0.035*(n-3))/o.dens*pr.k*(1+0.05*r)*fr.k;
+  const eyMax=24+0.5*r+Math.max(0,1-size)*3;
+  let ey=eyMax*(1-Math.exp(-k*time))*Math.pow((W/dose)/16,0.3);
+  ey=Math.min(eyMax+1,ey);
+  const bev=Math.max(30,W-2*dose), tds=ey*dose/bev;          // grounds hold back ~2 g water per g coffee
+  const E=ey-20, T=(tds-1.30)/0.1;
+  const raw={
+    acid:o.acid+pr.acid-0.9*r-0.45*E+0.25*T,                  // UC Davis: high TDS + low extraction = most sour
+    sweet:o.sweet+pr.sweet+ROAST_SWEET[r]+fr.sweet+0.5-0.3*Math.pow(ey-20.5,2),
+    bitter:1+1.1*r+0.55*Math.max(0,ey-19)+0.15*T+(clicks<11?0.5:0),
+    body:o.body+pr.body+0.35*r+0.45*T+0.1*E,
+    strength:5+0.9*T,
+    clarity:o.clarity+pr.clarity-0.4*r+fr.clarity-0.7*Math.max(0,ey-21.5)-0.25*(n-3)-(clicks<11?0.6:0)
+  };
+  const clamp=v=>Math.max(0,Math.min(10,v)), axes={}, bias={};
+  AXES.forEach(([a])=>{ bias[a]=(cal.bias&&cal.bias[a])||0; axes[a]=clamp(raw[a]+bias[a]); raw[a]=clamp(raw[a]); });
+  const zone=ey<18?'under':ey<=22?'balanced':'over', szone=tds<1.15?'weak':tds<=1.45?'medium':'strong';
+  const base=o.notes, pn=pr.notes, rn=ROASTS[r].notes; let notes;
+  if(ey<18) notes=['sour','thin',base[0],base[2],'sharp'];
+  else if(ey<19.2) notes=[base[0],base[1],pn[0],'bright'];
+  else if(ey<=21.5) notes=[base[1],base[2],pn[0],rn[0],base[3]];
+  else if(ey<=22.5) notes=[base[3],base[4],rn[1]||rn[0],pn[1]||pn[0],'heavy'];
+  else notes=['bitter','drying',base[base.length-1],r>=3?rn[rn.length-1]:'astringent','hollow finish'];
+  if(fr.note) notes.push(fr.note);
+  notes=[...new Set(notes.filter(Boolean))].slice(0,6);
+  const warn=[], mainG=(W-arr[0].to)/n, mainDur=mainG/rate;
+  if(n>1&&mainDur>L.gap-3) warn.push('Each pour takes about '+Math.round(mainDur)+' s at '+rate+' g/s, but pours are only '+L.gap+' s apart. Widen the gap or use fewer pours.');
+  if(arr[0].to<1.8*dose) warn.push('A bloom under about 2× the coffee weight may not wet all the grounds.');
+  if(L.bloomS<arr[0].to/rate+15) warn.push('Short bloom: give the grounds at least 15 s to degas after the bloom pour.');
+  if(W/dose<12.5) warn.push('Very concentrated ratio (1:'+(W/dose).toFixed(1)+'): this is closer to a short, strong brew.');
+  if(fr.txt) warn.push(fr.txt);
+  return {ey,tds,time,pourEnd,drain,drainRaw,axes,raw,bias,notes,zone,szone,warn};
+}
+function calibration(){
+  const from=S.calFrom||0, rows=log.filter(e=>e.pred&&(e.ts||0)>from).slice(0,12);
+  const cal={n:rows.length,drain:1,drainN:0,bias:{},votes:0};
+  const dr=rows.filter(e=>e.pred.drainRaw>5).map(e=>(e.time-e.pred.pourEnd)/e.pred.drainRaw).filter(x=>x>0.3&&x<3);
+  if(dr.length){const avg=dr.reduce((a,b)=>a+b,0)/dr.length, w=Math.min(1,dr.length/4); cal.drain=Math.max(0.6,Math.min(1.7,1+(avg-1)*w)); cal.drainN=dr.length;}
+  CHECK_AXES.forEach(([k])=>{
+    const vs=rows.filter(e=>e.check&&typeof e.check[k]==='number').map(e=>((e.pred.bias&&e.pred.bias[k])||0)+e.check[k]*1.2);
+    if(vs.length){const w=Math.min(1,vs.length/3); cal.bias[k]=Math.max(-3,Math.min(3,vs.reduce((a,b)=>a+b,0)/vs.length*w)); cal.votes+=vs.length;}
+  });
+  return cal;
+}
+function customToRc(c){
+  const L=c.lab, W=Math.round(L.water), arr=labPours(L), t=Math.round(predict(L,calibration()).time);
+  return {label:c.name,short:c.name,custom:true,id:c.id,dose:+L.dose,ratio:W/L.dose,temp:+L.temp,grind:String(L.grind),forceGrind:true,
+    pours:arr.map((p,i)=>({at:p.at,frac:p.to/W,name:i===0?'Bloom':(i===arr.length-1?'Final pour':'Pour '+(i+1)),wait:i===0?'Bloom':'Let it settle',
+      tip:i===0?'Pour '+p.to+' g and wet all the grounds evenly.':'Pour up to '+p.to+' g total in slow circles.'})),
+    swirl:false,win:[Math.max(60,t-15),t+15],finerBelow:Math.max(50,t-35),coarserAbove:t+40};
+}
+function registerCustoms(){
+  Object.keys(RECIPES).forEach(k=>{ if(k.startsWith('c_')) delete RECIPES[k]; });
+  customs.forEach(c=>{ RECIPES['c_'+c.id]=customToRc(c); });
+}
+registerCustoms();
+if(!RECIPES[S.recipe]) S.recipe='brewman';
+
 let R=build();
 const C=2*Math.PI*112; const ring=$('ringFg'); ring.style.strokeDasharray=C; ring.style.strokeDashoffset=C;
 const idle=()=>state==='idle'||state==='done';
@@ -534,7 +825,12 @@ function renderTimeline(){
   });
 }
 function renderPick(){
-  document.querySelectorAll('#rpick button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.r===S.recipe?'true':'false');b.disabled=!idle();});
+  const isC=/^c_/.test(S.recipe);
+  document.querySelectorAll('#rpick button').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.r===S.recipe||(isC&&b.dataset.r==='mine'))?'true':'false');b.disabled=!idle();});
+  $('customPick').hidden=!isC;
+  if(isC){ const sel=$('customSel'); sel.textContent=''; customs.forEach(c=>sel.append(new Option(c.name,'c_'+c.id))); sel.value=S.recipe; sel.disabled=!idle(); $('customLab').disabled=!idle(); $('customDel').disabled=!idle(); }
+  const rs=$('recipe'); [...rs.options].forEach(o=>{ if(o.value.startsWith('c_')) o.remove(); }); customs.forEach(c=>rs.append(new Option('Mine · '+c.name,'c_'+c.id))); rs.value=S.recipe;
+  document.querySelectorAll('.views button[data-view="lab"]').forEach(b=>b.disabled=!idle());
   const rc=RECIPES[S.recipe]; $('roastPick').hidden=!(rc&&rc.variants);
   document.querySelectorAll('#roastPick button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.roast===S.roast?'true':'false');b.disabled=!idle();});
 }
@@ -612,12 +908,16 @@ function pickRecipe(key){
   const rc=RECIPES[key]; if(!rc) return;
   S.recipe=key; S.dose=rc.dose; S.ratio=rc.ratio; S.temp=rc.temp;
   if(rc.variants){ const v=rc.variants[S.roast]||rc.variants.light; S.dose=v.dose; S.ratio=v.ratio; S.temp=v.temp; }
-  if(rc.grind&&!curBean()) S.grind=rc.grind;
+  if(rc.grind&&(rc.forceGrind||!curBean())) S.grind=rc.grind;
+  if(rc.custom) S.lastCustom=key;
   fillForm(); readForm();
 }
 $('recipe').addEventListener('change',()=>pickRecipe($('recipe').value));
 document.querySelectorAll('#roastPick button').forEach(b=>b.addEventListener('click',()=>{ if(!idle()) return; if(state==='done') reset(); S.roast=b.dataset.roast; pickRecipe(S.recipe); updateButtons(); }));
-document.querySelectorAll('#rpick button').forEach(b=>b.addEventListener('click',()=>{ if(!idle()) return; if(state==='done') reset(); pickRecipe(b.dataset.r); updateButtons(); }));
+document.querySelectorAll('#rpick button').forEach(b=>b.addEventListener('click',()=>{
+  if(!idle()) return; if(state==='done') reset();
+  if(b.dataset.r==='mine'){ if(!customs.length){ setView('lab'); return; } pickRecipe(RECIPES[S.lastCustom]?S.lastCustom:'c_'+customs[0].id); updateButtons(); return; }
+  pickRecipe(b.dataset.r); updateButtons(); }));
 $('beanSel').addEventListener('change',()=>{
   S.beanId=$('beanSel').value; const b=curBean();
   if(b&&b.grind){S.grind=b.grind;$('grind').value=b.grind;}
@@ -676,6 +976,7 @@ function renderLog(){
     const lt=el('div','lt'); lt.append(el('span',null,(e.beanName||'No bean')+' · '+(e.recipe||'')),el('span',null,fmt(e.time))); li.append(lt);
     li.append(el('div','m',[e.date,e.day!=null&&e.day>=0?'day '+e.day:null,e.grind?e.grind+' clicks':null,e.dose+' g → '+e.water+' g',e.temp+'°C'].filter(Boolean).join(' · ')));
     if(e.rating||e.taste){const s=el('div','s'); if(e.rating) s.append(el('span','st',stars(e.rating))); if(e.taste) s.append((e.rating?'  ':'')+e.taste); li.append(s);}
+    if(e.pred){ const cv=Object.values(e.check||{}), d=e.time-e.pred.time; li.append(el('div','m','Lab predicted '+fmt(e.pred.time)+' ('+(d>=0?'+':'−')+Math.abs(d)+'s)'+(cv.length?' · '+cv.filter(v=>v===0).length+'/'+cv.length+' spot on':''))); }
     if(e.notes) li.append(el('div','n',e.notes));
     if(e.id===editLogId){ li.append(LE.form); placed=true; }
     else { const ed=el('button','link ed','Edit'); ed.type='button'; ed.addEventListener('click',()=>openLogEdit(e.id)); li.append(ed); }
@@ -746,7 +1047,7 @@ $('clearYes').addEventListener('click',()=>{editLogId=null;LE.form.hidden=true;l
 
 /* ---------- backup ---------- */
 const bkMsg=t=>{$('bkMsg').textContent=t;};
-const backupText=()=>JSON.stringify({app:'pour-practice',version:2,exported:new Date().toISOString(),settings:S,beans,log});
+const backupText=()=>JSON.stringify({app:'pour-practice',version:3,exported:new Date().toISOString(),settings:S,beans,customs,log});
 $('bkCopy').addEventListener('click',async()=>{
   const t=backupText(); $('bkText').value=t;
   try{await navigator.clipboard.writeText(t); bkMsg('Backup copied ('+log.length+' brews, '+beans.length+' beans). Paste it into Notes or an email to keep it safe.');}
@@ -772,7 +1073,7 @@ $('bkFile').addEventListener('change',async e=>{const f=e.target.files[0]; if(!f
 $('bkNo').addEventListener('click',()=>{pending=null;$('bkConfirm').hidden=true;});
 $('bkYes').addEventListener('click',()=>{
   if(!pending||!idle()) {bkMsg('Finish or reset the current brew first.');return;}
-  load(pending); ensureIds(); save(); pending=null; $('bkConfirm').hidden=true; current=null;
+  load(pending); ensureIds(); registerCustoms(); save(); pending=null; $('bkConfirm').hidden=true; current=null;
   R=build(); fillForm(); renderAllStatic(); renderLog(); render(0);
   bkMsg('Restored '+log.length+' brews and '+beans.length+' beans.');
 });
@@ -815,9 +1116,12 @@ function finish(){
   acc=elapsed(); state='done'; unlockScreen(); SND.done();
   const b=curBean(), d=new Date();
   if(b&&S.grind) b.grind=S.grind;
+  let pred=null; const cr=R.rc.custom?customs.find(c=>c.id===R.rc.id):null;
+  if(cr){ const Lx=Object.assign({},cr.lab,{grind:parseFloat(S.grind)||cr.lab.grind,temp:+S.temp,dose:+S.dose,water:R.W}), P=predict(Lx,calibration());
+    pred={axes:P.axes,bias:P.bias,time:Math.round(P.time),pourEnd:P.pourEnd,drainRaw:P.drainRaw,ey:+P.ey.toFixed(1),tds:+P.tds.toFixed(2)}; }
   current={id:uid(),date:d.toLocaleDateString(undefined,{month:'short',day:'numeric'}),ts:d.getTime(),recipe:R.rc.short+(R.rc.variants?' · '+((R.rc.variants[S.roast]||R.rc.variants.light).label):''),
     beanId:b?b.id:'',beanName:b?b.name:'',day:daysOff(b),dose:S.dose,water:R.W,rate:S.rate,temp:S.temp,grind:S.grind,
-    time:Math.round(acc),taste:'',rating:0,notes:''};
+    time:Math.round(acc),taste:'',rating:0,notes:'',pred,check:pred?{}:null};
   log.unshift(current); save(); renderLog(); renderBeans(); showResult(current.time);
 }
 function showResult(t){
@@ -832,6 +1136,7 @@ function showResult(t){
   document.querySelectorAll('.taste button').forEach(b=>b.setAttribute('aria-pressed','false'));
   $('advice').textContent='Taste it once it has cooled a little, then tap one.';
   $('notes').value=''; renderStars(0);
+  renderPredCheck();
   $('result').classList.add('show');
   $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
@@ -861,7 +1166,7 @@ $('mainBtn').addEventListener('click',()=>{
 });
 $('testSnd').addEventListener('click',()=>{ensureAudio(); if(!S.sound){$('sound').checked=true;readForm();} SND.tick(); setTimeout(SND.pour,500); setTimeout(SND.wait,2300); setTimeout(SND.done,3800);});
 $('resetBtn').addEventListener('click',()=>{reset();updateButtons();});
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|SUMMARY|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('mainBtn').click();}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!document.body.classList.contains('view-lab')&&!/INPUT|BUTTON|SUMMARY|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();$('mainBtn').click();}});
 
 function updateButtons(){
   const m=$('mainBtn'), r=$('resetBtn');
@@ -932,7 +1237,262 @@ function frame(){
   requestAnimationFrame(frame);
 }
 
-ensureIds(); fillForm(); renderAllStatic(); renderLog(); render(0); updateButtons(); requestAnimationFrame(frame);
+
+/* ---------- Flavour Lab: screen ---------- */
+function labState(){
+  if(!S.lab||typeof S.lab!=='object') S.lab=Object.assign({},LABDEF);
+  Object.keys(LABDEF).forEach(k=>{ if(S.lab[k]===undefined) S.lab[k]=LABDEF[k]; });
+  return S.lab;
+}
+function originKey(t){
+  t=String(t||'').toLowerCase();
+  const map=[['ethiop','ethiopia'],['kenya','kenya'],['colomb','colombia'],['guatem','guatemala'],['costa','costarica'],['brazil','brazil'],['indones','indonesia'],['sumatra','indonesia'],['java','indonesia'],['sulawesi','indonesia']];
+  const m=map.find(([s])=>t.includes(s)); return m?m[1]:'blend';
+}
+function processKey(p,name){
+  const s=(String(p||'')+' '+String(name||'')).toLowerCase();
+  if(s.includes('decaf')) return 'decaf';
+  if(s.includes('natural')) return 'natural';
+  if(s.includes('honey')) return 'honey';
+  if(s.includes('anaerobic')) return 'anaerobic';
+  return 'washed';
+}
+function defaultLabName(L){ return ((ORIGINS[L.origin]||ORIGINS.blend).label+' '+(PROCESSES[L.process]||PROCESSES.washed).label.toLowerCase()+' · '+L.grind+'c').slice(0,24); }
+function labFmt(k,v,L){
+  switch(k){
+    case 'dose': return v+' g';
+    case 'water': return v+' g · 1:'+(v/L.dose).toFixed(1);
+    case 'temp': return v+'°C';
+    case 'grind': return v+' clicks · ~'+Math.round(v*83)+' µm';
+    case 'bloomG': return v+' g · '+(v/L.dose).toFixed(1)+'× coffee';
+    case 'bloomS': return 'first pour at '+fmt(v);
+    case 'pours': return v+' pour'+(v>1?'s':'')+' after bloom';
+    case 'gap': return v+' s apart';
+    case 'days': return 'day '+v;
+  }
+  return String(v);
+}
+const AXIS_WORD={acid:['more acidity','less acidity'],sweet:['sweeter','less sweet'],bitter:['more bitter','less bitter'],body:['fuller','lighter'],strength:['stronger','weaker'],clarity:['cleaner','muddier']};
+function describeDelta(P0,P1){
+  const d=AXES.map(([a])=>[a,P1.axes[a]-P0.axes[a]]).filter(x=>Math.abs(x[1])>=0.15).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,3);
+  return d.length?d.map(([a,v])=>AXIS_WORD[a][v>0?0:1]).join(', '):'barely changes the taste';
+}
+function signed(v,dp,unit){ return (v>=0?'+':'−')+Math.abs(v).toFixed(dp)+unit; }
+function radarSVG(ax,ref){
+  const cx=150, cy=128, R0=86, n=AXES.length;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R0*v/10, cy+Math.sin(a)*R0*v/10];};
+  const poly=vals=>AXES.map((a,i)=>pt(i,vals[a[0]]).map(x=>x.toFixed(1)).join(',')).join(' ');
+  let g='';
+  [2.5,5,7.5,10].forEach(v=>{ g+='<polygon class="rg" points="'+AXES.map((_,i)=>pt(i,v).map(x=>x.toFixed(1)).join(',')).join(' ')+'"/>'; });
+  AXES.forEach((a,i)=>{
+    const [x,y]=pt(i,10), [lx,ly]=pt(i,12.7), d=ref?ax[a[0]]-ref[a[0]]:0;
+    g+='<line class="rg" x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'"/>';
+    g+='<text class="rl" x="'+lx.toFixed(1)+'" y="'+(ly-5).toFixed(1)+'" text-anchor="middle">'+a[1].toUpperCase()+'</text>';
+    g+='<text class="rv" x="'+lx.toFixed(1)+'" y="'+(ly+8).toFixed(1)+'" text-anchor="middle">'+ax[a[0]].toFixed(1)
+      +(ref&&Math.abs(d)>=0.05?'<tspan class="rdl" dx="4">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</tspan>':'')+'</text>';
+  });
+  if(ref) g+='<polygon class="rr" points="'+poly(ref)+'"/>';
+  g+='<polygon class="rp" points="'+poly(ax)+'"/>';
+  AXES.forEach((a,i)=>{ const [x,y]=pt(i,ax[a[0]]); g+='<circle class="rd" r="3" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'"/>'; });
+  return '<svg viewBox="0 0 300 258" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Predicted flavour profile, scores out of 10'+(ref?', dashed outline shows the pinned reference':'')+'">'+g+'</svg>';
+}
+function chartSVG(P,ref){
+  const W=320,H=210,ml=34,mr=12,mt=18,mb=34, x0=14,x1=26,y0=0.9,y1=1.8;
+  const X=v=>ml+(Math.max(x0,Math.min(x1,v))-x0)/(x1-x0)*(W-ml-mr), Y=v=>H-mb-(Math.max(y0,Math.min(y1,v))-y0)/(y1-y0)*(H-mt-mb);
+  let g='';
+  for(let x=14;x<=26;x+=2){ g+='<line class="cg" x1="'+X(x)+'" x2="'+X(x)+'" y1="'+Y(y1)+'" y2="'+Y(y0)+'"/><text class="ct" x="'+X(x)+'" y="'+(Y(y0)+14)+'" text-anchor="middle">'+x+'</text>'; }
+  [1.0,1.2,1.4,1.6,1.8].forEach(y=>{ g+='<line class="cg" x1="'+X(x0)+'" x2="'+X(x1)+'" y1="'+Y(y)+'" y2="'+Y(y)+'"/><text class="ct" x="'+(X(x0)-6)+'" y="'+(Y(y)+3)+'" text-anchor="end">'+y.toFixed(1)+'</text>'; });
+  g+='<rect class="cbox" x="'+X(18)+'" y="'+Y(1.45)+'" width="'+(X(22)-X(18))+'" height="'+(Y(1.15)-Y(1.45))+'"/>';
+  g+='<text class="cz" x="'+(X(x0)+6)+'" y="'+(Y(y1)+13)+'">UNDER</text><text class="cz" x="'+(X(x1)-6)+'" y="'+(Y(y1)+13)+'" text-anchor="end">OVER</text>';
+  g+='<text class="cz" x="'+X(20)+'" y="'+(Y(y1)+13)+'" text-anchor="middle">STRONG</text><text class="cz" x="'+X(20)+'" y="'+(Y(y0)-6)+'" text-anchor="middle">WEAK</text>';
+  g+='<text class="ca" x="'+((X(x0)+X(x1))/2)+'" y="'+(H-4)+'" text-anchor="middle">EXTRACTION %</text>';
+  g+='<text class="ca" x="'+X(x0)+'" y="'+(mt-7)+'">TDS %</text>';
+  const px=X(P.ey), py=Y(P.tds);
+  if(ref){ const rx=X(ref.ey), ry=Y(ref.tds); g+='<line class="cline" x1="'+rx+'" y1="'+ry+'" x2="'+px+'" y2="'+py+'"/><circle class="cref" cx="'+rx+'" cy="'+ry+'" r="5"/>'; }
+  g+='<circle class="cdot2" cx="'+px+'" cy="'+py+'" r="9"/><circle class="cdot" cx="'+px+'" cy="'+py+'" r="4.5"/>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Brewing control chart: extraction '+P.ey.toFixed(1)+'%, strength '+P.tds.toFixed(2)+'% TDS'+(ref?', hollow dot shows the pinned reference':'')+'">'+g+'</svg>';
+}
+function verdictText(P){
+  const z={under:'Under-extracted',balanced:'Balanced extraction',over:'Over-extracted'}[P.zone];
+  const a=P.axes, w=[];
+  if(a.acid>=6.5) w.push('bright acidity'); else if(a.acid<=3) w.push('very low acidity');
+  if(a.sweet>=6.5) w.push('good sweetness'); else if(a.sweet<=3.5) w.push('little sweetness');
+  if(a.bitter>=5.5) w.push('noticeable bitterness');
+  if(a.body>=6.5) w.push('a full body'); else if(a.body<=3.5) w.push('a light, tea-like body');
+  if(a.clarity>=7) w.push('clean, clear flavours'); else if(a.clarity<=4) w.push('a muddier finish');
+  const list=w.slice(0,3), tail=list.length?' Expect '+(list.length>1?list.slice(0,-1).join(', ')+' and '+list[list.length-1]:list[0])+'.':'';
+  return z+', '+{weak:'on the weak side',medium:'medium strength',strong:'on the strong side'}[P.szone]+'.'+tail;
+}
+function renderCal(cal){
+  const p=$('labCal');
+  if(!cal.n){ p.textContent='No Lab brews yet. Save a Lab recipe, brew it, then rate how close the prediction was. The Lab adjusts to your grinder, pouring and taste.'; $('labCalReset').hidden=true; return; }
+  const bits=[];
+  if(cal.drainN) bits.push('drawdown ×'+cal.drain.toFixed(2)+(cal.drain>1.03?' (yours drains slower than the model expects)':cal.drain<0.97?' (yours drains faster)':''));
+  CHECK_AXES.forEach(([k,lab])=>{ const b=cal.bias[k]; if(b&&Math.abs(b)>=0.3) bits.push(lab.toLowerCase()+' '+signed(b,1,'')); });
+  p.textContent='From '+cal.n+' Lab brew'+(cal.n===1?'':'s')+': '+(bits.length?bits.join(' · '):'predictions are matching well so far')+'.';
+  $('labCalReset').hidden=false;
+}
+let labRef=null;
+const ZONE_LABEL={under:'Under',balanced:'Balanced',over:'Over'};
+function pinLab(){ const P=predict(labState(),calibration()); labRef={axes:Object.assign({},P.axes),ey:P.ey,tds:P.tds,time:P.time,zone:P.zone}; }
+function setLabTabs(){
+  const tt=S.labTop||'radar', bt=S.labBottom||'recipe';
+  document.querySelectorAll('.ltabs [data-ttab]').forEach(b=>{ b.setAttribute('aria-selected',b.dataset.ttab===tt?'true':'false'); b.tabIndex=b.dataset.ttab===tt?0:-1; });
+  document.querySelectorAll('[data-tpane]').forEach(p=>{ p.hidden=p.dataset.tpane!==tt; });
+  document.querySelectorAll('.btabs [data-btab]').forEach(b=>{ b.setAttribute('aria-selected',b.dataset.btab===bt?'true':'false'); b.tabIndex=b.dataset.btab===bt?0:-1; });
+  document.querySelectorAll('[data-bpane]').forEach(p=>{ p.hidden=p.dataset.bpane!==bt; });
+}
+function syncLabTop(){ try{ document.documentElement.style.setProperty('--ltop',$('labTop').offsetHeight+'px'); }catch(e){} }
+function renderLab(){
+  const L=labState(), cal=calibration(), P=predict(L,cal);
+  if(!labRef) pinLab();
+  const ref=labRef, moved=Math.abs(P.ey-ref.ey)>0.04||Math.abs(P.time-ref.time)>0.9||AXES.some(([a])=>Math.abs(P.axes[a]-ref.axes[a])>0.04);
+  document.querySelectorAll('#labView input[data-k]').forEach(inp=>{ if(document.activeElement!==inp) inp.value=L[inp.dataset.k]; });
+  document.querySelectorAll('#labView output[data-o]').forEach(o=>{ o.textContent=labFmt(o.dataset.o,L[o.dataset.o],L); });
+  $('labOrigin').value=L.origin; $('labProcess').value=L.process;
+  document.querySelectorAll('#labRoast button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===L.roast?'true':'false'));
+  const bs=$('labBean'); bs.textContent=''; bs.append(new Option('Custom profile',''));
+  beans.filter(b=>!b.finished).forEach(b=>bs.append(new Option(b.name+(b.roaster?' · '+b.roaster:''),b.id)));
+  bs.value=beans.some(b=>b.id===L.beanId&&!b.finished)?L.beanId:'';
+  // pinned panel
+  $('lsEy').textContent=P.ey.toFixed(1)+'%'; $('lsTds').textContent=P.tds.toFixed(2)+'%'; $('lsTime').textContent=fmt(P.time); $('lsZone').textContent=ZONE_LABEL[P.zone];
+  $('ldEy').textContent=moved?signed(P.ey-ref.ey,1,'%'):'';
+  $('ldTds').textContent=moved?signed(P.tds-ref.tds,2,''):'';
+  $('ldTime').textContent=moved?signed(Math.round(P.time-ref.time),0,'s'):'';
+  $('ldZone').textContent=moved&&P.zone!==ref.zone?'was '+ZONE_LABEL[ref.zone].toLowerCase():'';
+  $('labRadar').innerHTML=radarSVG(P.axes,moved?ref.axes:null);
+  $('labChart').innerHTML=chartSVG(P,moved?ref:null);
+  $('labPin').setAttribute('aria-pressed',moved?'false':'true');
+  $('labPin').textContent=moved?'Pin as reference':'Reference pinned';
+  const nb=$('labNotes'); nb.textContent=''; P.notes.forEach(t=>nb.append(el('span','lnote',t)));
+  $('labVerdict').textContent=verdictText(P);
+  const wl=$('labWarn'); wl.textContent=''; P.warn.forEach(t=>wl.append(el('li',null,t)));
+  $('warnCount').textContent=P.warn.length?String(P.warn.length):'';
+  // what-ifs
+  const variants=[
+    ['1 click finer',{grind:L.grind-1}],['1 click coarser',{grind:L.grind+1}],
+    [L.temp<=94?'2°C hotter':'2°C cooler',{temp:L.temp<=94?L.temp+2:L.temp-2}],
+    ['15 g more water',{water:L.water+15}],['15 g less water',{water:L.water-15}],
+    [L.pours<5?'One more pour':'One fewer pour',{pours:L.pours<5?L.pours+1:L.pours-1}],
+    [L.bloomS<=60?'Longer bloom (+15 s)':'Shorter bloom (−15 s)',{bloomS:L.bloomS<=60?L.bloomS+15:L.bloomS-15}]
+  ];
+  const ul=$('labWhatIf'); ul.textContent='';
+  variants.forEach(([title,ch])=>{
+    const L2=Object.assign({},L,ch);
+    if(Object.keys(ch).some(k=>L2[k]<LAB_RANGE[k][0]||L2[k]>LAB_RANGE[k][1])) return;
+    const P2=predict(L2,cal), li=el('li'), b=el('button','wi'); b.type='button';
+    b.append(el('span','wt',title), el('span','wd','Extraction '+signed(P2.ey-P.ey,1,'%')+' · finish '+signed(Math.round(P2.time-P.time),0,'s')), el('span','ws',describeDelta(P,P2)));
+    b.addEventListener('click',()=>{ Object.assign(L,ch); save(); renderLab(); });
+    li.append(b); ul.append(li);
+  });
+  renderCal(cal);
+  $('labName').placeholder=defaultLabName(L);
+  setLabTabs(); syncLabTop();
+}
+function wireLabTabs(){
+  const tabKeys=(sel,attr,key)=>{
+    const tabs=[...document.querySelectorAll(sel)];
+    tabs.forEach((b,i)=>{
+      b.addEventListener('click',()=>{ S[key]=b.dataset[attr]; save(); setLabTabs(); syncLabTop(); });
+      b.addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; e.preventDefault();
+        const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; n.focus(); n.click(); });
+    });
+  };
+  tabKeys('.ltabs [data-ttab]','ttab','labTop');
+  tabKeys('.btabs [data-btab]','btab','labBottom');
+  $('labPin').addEventListener('click',()=>{ pinLab(); renderLab(); });
+  window.addEventListener('resize',syncLabTop);
+}
+function labApplyBean(id){
+  const L=labState(), b=beans.find(x=>x.id===id);
+  L.beanId=id||'';
+  if(b){ L.origin=originKey((b.origin||'')+' '+b.name); L.process=processKey(b.process,b.name); const d=daysOff(b); if(d!==null&&d>=0) L.days=Math.min(60,d); }
+  save(); renderLab();
+}
+function labFromBrew(){
+  const L=labState(), ps=R.segs.filter(s=>s.kind==='pour');
+  L.dose=+S.dose; L.water=R.W; L.temp=+S.temp; L.grind=Math.round(parseFloat(S.grind))||16;
+  L.bloomG=ps[0]?ps[0].to:Math.round(L.dose*2.5);
+  L.bloomS=ps[1]?Math.round(ps[1].start):45;
+  L.pours=Math.max(1,ps.length-1);
+  L.gap=ps[2]?Math.round(ps[2].start-ps[1].start):40;
+  Object.keys(LAB_RANGE).forEach(k=>{ L[k]=Math.max(LAB_RANGE[k][0],Math.min(LAB_RANGE[k][1],L[k])); });
+  const b=curBean(); if(b) labApplyBean(b.id);
+  $('labName').value=''; L.name='';
+  save(); pinLab(); renderLab();
+}
+function setView(v){
+  if(v==='lab'&&!idle()) v='brew';
+  document.body.classList.toggle('view-lab',v==='lab');
+  document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v?'true':'false'));
+  try{ if(v==='lab'){ if(location.hash!=='#lab') history.replaceState(null,'','#lab'); } else if(location.hash){ history.replaceState(null,'',location.pathname+location.search); } }catch(e){}
+  if(v==='lab'){ labRef=null; renderLab(); }
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+function wireLab(){
+  wireLabTabs();
+  const os=$('labOrigin'); Object.entries(ORIGINS).forEach(([k,o])=>os.append(new Option(o.label,k)));
+  const ps=$('labProcess'); Object.entries(PROCESSES).forEach(([k,p])=>ps.append(new Option(p.label,k)));
+  const rr=$('labRoast'); ROASTS.forEach((r,i)=>{ const b=el('button',null,r.short); b.type='button'; b.dataset.i=i; b.setAttribute('aria-label',r.label+' roast');
+    b.addEventListener('click',()=>{ labState().roast=i; save(); renderLab(); }); rr.append(b); });
+  $('labView').addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.k; if(!k) return; labState()[k]=+e.target.value; save(); renderLab(); });
+  os.addEventListener('change',()=>{ const L=labState(); L.origin=os.value; L.beanId=''; save(); renderLab(); });
+  ps.addEventListener('change',()=>{ const L=labState(); L.process=ps.value; L.beanId=''; save(); renderLab(); });
+  $('labBean').addEventListener('change',()=>labApplyBean($('labBean').value));
+  $('labFromBrew').addEventListener('click',labFromBrew);
+  $('labCalReset').addEventListener('click',()=>{ S.calFrom=Date.now(); save(); registerCustoms(); renderLab(); });
+  document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  window.addEventListener('hashchange',()=>setView(location.hash==='#lab'?'lab':'brew'));
+  $('labSave').addEventListener('click',()=>{
+    if(!idle()) return;
+    const L=labState(), name=($('labName').value.trim()||defaultLabName(L)).slice(0,24);
+    let c=customs.find(x=>x.name.toLowerCase()===name.toLowerCase());
+    if(c){ c.lab=Object.assign({},L,{name}); c.updated=Date.now(); }
+    else { c={id:uid(),name,lab:Object.assign({},L,{name}),created:Date.now()}; customs.unshift(c); }
+    L.name=name; registerCustoms();
+    if(state==='done') reset();
+    if(L.beanId&&beans.some(b=>b.id===L.beanId&&!b.finished)) S.beanId=L.beanId;
+    pickRecipe('c_'+c.id);
+    save(); setView('brew'); updateButtons();
+  });
+  // Custom recipe picker in the Brew view
+  $('customSel').addEventListener('change',()=>{ if(idle()){ pickRecipe($('customSel').value); updateButtons(); } });
+  $('customLab').addEventListener('click',()=>{
+    const c=customs.find(x=>'c_'+x.id===S.recipe); if(!c||!idle()) return;
+    S.lab=Object.assign({},LABDEF,c.lab,{name:c.name}); save(); $('labName').value=c.name; labRef=null; setView('lab');
+  });
+  let delArm=false;
+  $('customDel').addEventListener('click',()=>{
+    if(!idle()) return;
+    if(!delArm){ delArm=true; $('customDel').textContent='Tap again'; setTimeout(()=>{delArm=false;$('customDel').textContent='Delete';},3000); return; }
+    delArm=false; $('customDel').textContent='Delete';
+    customs=customs.filter(x=>'c_'+x.id!==S.recipe); registerCustoms(); pickRecipe('brewman'); save(); updateButtons();
+  });
+}
+
+/* ---------- prediction check after a Lab brew ---------- */
+function renderPredCheck(){
+  const box=$('predCheck'), e=current;
+  if(!e||!e.pred){ box.hidden=true; return; }
+  box.hidden=false;
+  const d=e.time-e.pred.time;
+  $('pcTime').textContent='Lab '+fmt(e.pred.time)+' · you '+fmt(e.time)+' ('+signed(d,0,'s')+')';
+  const rows=$('pcRows'); rows.textContent='';
+  CHECK_AXES.forEach(([k,lab])=>{
+    const r=el('div','pcrow'); r.append(el('span','pck',lab), el('span','pcv','predicted '+e.pred.axes[k].toFixed(1)));
+    const g=el('div','pcbtns'); g.setAttribute('role','group'); g.setAttribute('aria-label',lab+' compared with the prediction');
+    [[-1,'Less'],[0,'Spot on'],[1,'More']].forEach(([v,t])=>{
+      const b=el('button',null,t); b.type='button'; b.setAttribute('aria-pressed',e.check&&e.check[k]===v?'true':'false');
+      b.addEventListener('click',()=>{ e.check=e.check||{}; if(e.check[k]===v) delete e.check[k]; else e.check[k]=v; save(); renderPredCheck(); renderLog(); registerCustoms(); });
+      g.append(b);
+    });
+    r.append(g); rows.append(r);
+  });
+  const vals=Object.values(e.check||{}), hit=vals.filter(v=>v===0).length;
+  $('pcSum').textContent=vals.length?hit+' of '+vals.length+' spot on. The Lab uses this to tune its next predictions.':'Compare your cup with the prediction (scores out of 10). Each answer tunes the Lab to your taste.';
+}
+
+ensureIds(); wireLab(); fillForm(); renderAllStatic(); renderLog(); render(0); updateButtons(); setView(location.hash==='#lab'?'lab':'brew'); requestAnimationFrame(frame);
 
 /* Offline support when installed from your own hosting (skipped inside Claude). */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost') && !/claude/i.test(location.hostname)){
