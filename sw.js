@@ -1,5 +1,5 @@
 // Pour: offline cache. Bump VERSION whenever index.html changes so phones pick up the update.
-const VERSION = 'pour-v15';
+const VERSION = 'pour-v16';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {
